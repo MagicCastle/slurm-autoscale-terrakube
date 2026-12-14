@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slurm-autoscale-terrakube"
+version = "0.1.0"
+description = "Magic Castle Slurm power hooks for Terrakube"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["filelock>=3.4.1,<4", "python-hostlist>=1.21,<3", "requests>=2,<3"]
+
+[project.scripts]
+slurm_resume = "slurm_autoscale_terrakube:resume"
+slurm_suspend = "slurm_autoscale_terrakube:suspend"
+slurm_resume_fail = "slurm_autoscale_terrakube:resume_fail"
