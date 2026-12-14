@@ -60,8 +60,10 @@ class HookTests(unittest.TestCase):
             body = {"data": {"attributes": {"locked": self.locked}}}
         elif method == "GET" and url == ROOT + "/job":
             self.assertIn(WORKSPACE, kw["params"]["filter[job]"])
+            self.assertNotIn("page[size]", kw["params"])
             body = {"data": self.active}
         elif method == "GET" and url == WS + "/variable":
+            self.assertNotIn("page[size]", kw["params"])
             body = {"data": [{"id": "var", "attributes": {
                 "key": "pool", "category": "TERRAFORM", "value": self.pool, "sensitive": False}}]}
         elif method == "GET" and url == f"https://example.test/tfstate/v1/organization/{ORG}/workspace/{WORKSPACE}/state/terraform.tfstate":

@@ -95,7 +95,7 @@ class TerrakubeClient:
         # Terrakube tracks its job queue separately from the workspace lock.
         jobs = self.request("GET", self.organization_path + "/job", params={
             "filter[job]": f"workspace.id=='{self.workspace}';status=in=('pending','queue','running','approved','waitingApproval')",
-            "sort": "createdDate", "page[size]": 1, "fields[job]": "createdDate,status,targetAddrs",
+            "sort": "createdDate", "fields[job]": "createdDate",
         }).json()["data"]
         if jobs:
             job = jobs[0]
@@ -107,7 +107,6 @@ class TerrakubeClient:
     def read_pool(self):
         variables = self.request("GET", self.workspace_path + "/variable", params={
             "filter[variable]": f"key=='{self.pool_name}';category=='TERRAFORM'",
-            "page[size]": 2,
         }).json()["data"]
         if len(variables) != 1:
             raise AutoscaleException(f"Expected one Terraform workspace variable named {self.pool_name}")
